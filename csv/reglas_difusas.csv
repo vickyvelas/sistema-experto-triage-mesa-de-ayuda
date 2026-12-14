@@ -1,0 +1,34 @@
+base,salida,id,codigo_pi3,estado,fuente,texto,concluye,reemplaza_condicion_de
+BR-SM1-VINCULO,plausibilidad,RFC-01,RF-01 (SM1),relevada,RC-12; T5; PA7; respuesta a SM3,SI perdida ES constantes O (perdida NO ES trafica Y afectados ES oficina) ENTONCES plausibilidad ES alta,alta,RC-12;RC-11
+BR-SM1-VINCULO,plausibilidad,RFC-02,RF-02 (SM1),relevada,PA1; PA5,SI perdida ES intermitente Y (afectados ES individual O afectados ES parcial) ENTONCES plausibilidad ES media,media,
+BR-SM1-VINCULO,plausibilidad,RFC-03,RF-03 (SM1),relevada,RC-13; T5,SI perdida ES trafica Y afectados ES individual ENTONCES plausibilidad ES baja,baja,RC-13
+BR-SM1-VINCULO,plausibilidad,RFC-04,RF-04 (SM1),relevada,RC-25; confirmacion del experto 12/10/2026,SI perdida ES trafica Y (afectados ES parcial O afectados ES oficina) ENTONCES plausibilidad ES media,media,RC-25
+BR-SM1-RENDIMIENTO,plausibilidad,RFC-05,RF-05 (SM1),relevada,T2; PA6,SI dias ES prolongado Y afectados NO ES oficina ENTONCES plausibilidad ES alta,alta,RC-06
+BR-SM1-RENDIMIENTO,plausibilidad,RFC-06,RF-06 (SM1),relevada,PA6,SI dias ES normal Y afectados NO ES oficina ENTONCES plausibilidad ES media,media,RC-06
+BR-SM1-RENDIMIENTO,plausibilidad,RFC-07,RF-07 (SM1),relevada,CL1; respuesta a SM3,SI dias ES reciente O afectados ES oficina ENTONCES plausibilidad ES baja,baja,RC-07;RC-05
+BR-SM2-IMPACTO,impacto,RB-01,RB-01 (SM2),relevada,RI-01; E-P4; catedra,SI criticidad ES alta Y usuarios ES muchos ENTONCES impacto ES CRITICO,CRITICO,RI-01
+BR-SM2-IMPACTO,impacto,RB-02,RB-02 (SM2),relevada,RI-03; E-P7,SI criticidad ES alta Y usuarios ES varios ENTONCES impacto ES ALTO,ALTO,RI-03
+BR-SM2-IMPACTO,impacto,RB-03,RB-03 (SM2),a_validar,RI-07; Grupo,SI criticidad ES alta Y usuarios ES pocos ENTONCES impacto ES MEDIO,MEDIO,RI-07
+BR-SM2-IMPACTO,impacto,RB-04,RB-04 (SM2),a_validar,RI-04; Grupo,SI criticidad ES media Y usuarios ES muchos ENTONCES impacto ES ALTO,ALTO,RI-04
+BR-SM2-IMPACTO,impacto,RB-05,RB-05 (SM2),a_validar,RI-08; Grupo,SI criticidad ES media Y usuarios ES varios ENTONCES impacto ES MEDIO,MEDIO,RI-08
+BR-SM2-IMPACTO,impacto,RB-06,RB-06 (SM2),relevada,RI-09; E-P4,SI criticidad ES media Y usuarios ES pocos ENTONCES impacto ES BAJO,BAJO,RI-09
+BR-SM2-IMPACTO,impacto,RB-07,RB-07 (SM2),a_validar,RI-10 (E-P4) y RI-12 (Grupo),SI criticidad ES baja Y (usuarios ES pocos O usuarios ES varios) ENTONCES impacto ES BAJO,BAJO,RI-10;RI-12
+BR-SM2-IMPACTO,impacto,RB-08,RB-08 (SM2),a_validar,Propuesta del grupo (hueco de la grilla),SI criticidad ES baja Y usuarios ES muchos ENTONCES impacto ES MEDIO,MEDIO,
+BR-SM2-URGENCIA,urgencia,RU-01,RU-01 (PG1),relevada,E-P8,SI momento ES CRITICO Y alternativa ES BAJA ENTONCES urgencia ES ALTA,ALTA,
+BR-SM2-URGENCIA,urgencia,RU-02,RU-02 (PG1),relevada,E-P9,SI dependencia ES ALTA Y interrupcion ES TOTAL ENTONCES urgencia ES ALTA,ALTA,
+BR-SM2-URGENCIA,urgencia,RU-03,RU-03 (PG1),a_validar,Grupo,SI momento ES SENSIBLE Y interrupcion ES TOTAL ENTONCES urgencia ES MEDIA,MEDIA,
+BR-SM2-URGENCIA,urgencia,RU-04,RU-04 (PG1),relevada,E-P8,SI dependencia ES MEDIA Y alternativa ES BAJA ENTONCES urgencia ES MEDIA,MEDIA,
+BR-SM2-URGENCIA,urgencia,RU-05,RU-05 (PG1),relevada,E-P8,SI momento ES NORMAL Y interrupcion ES TOTAL Y alternativa ES BAJA ENTONCES urgencia ES MEDIA,MEDIA,
+BR-SM2-URGENCIA,urgencia,RU-06,RU-06 (PG1),a_validar,Grupo,SI momento ES NORMAL Y interrupcion ES TOTAL Y alternativa ES MEDIA ENTONCES urgencia ES MEDIA,MEDIA,
+BR-SM2-URGENCIA,urgencia,RU-07,RU-07 (PG1),relevada,E-P9,SI alternativa ES ALTA Y momento ES NORMAL ENTONCES urgencia ES BAJA,BAJA,
+BR-SM2-URGENCIA,urgencia,RU-08,RU-08 (PG1),relevada,E-P4,SI interrupcion ES PARCIAL Y momento ES NORMAL Y dependencia ES BAJA ENTONCES urgencia ES BAJA,BAJA,
+BR-SM3-VENCIMIENTO,ajuste_prioridad,RFV-01,RD-1 (SM3),a_validar,RP-05; D4 pendiente,SI vencimiento ES INMINENTE Y demora ES SIN_ALTERNATIVA ENTONCES ajuste ES SUBIR,SUBIR,RP-05
+BR-SM3-VENCIMIENTO,ajuste_prioridad,RFV-02,RD-2 (SM3),relevada,D5,SI vencimiento ES INMINENTE Y demora ES CON_DEMORA ENTONCES ajuste ES MANTENER,MANTENER,
+BR-SM3-VENCIMIENTO,ajuste_prioridad,RFV-03,RD-3 (SM3),a_validar,Grupo,SI vencimiento ES PROXIMO Y demora ES SIN_ALTERNATIVA ENTONCES ajuste ES CONSIDERAR,CONSIDERAR,
+BR-SM3-VENCIMIENTO,ajuste_prioridad,RFV-04,RD-4 (SM3),a_validar,Grupo,SI vencimiento ES LEJANO O demora ES INMEDIATA ENTONCES ajuste ES MANTENER,MANTENER,
+BR-SM3-VENCIMIENTO,ajuste_prioridad,RFV-05,RD-5 (SM3),a_validar,Prueba del prototipo (zona sin cubrir),SI vencimiento ES PROXIMO Y demora ES CON_DEMORA ENTONCES ajuste ES MANTENER,MANTENER,
+BR-SM4-ESCALAMIENTO,urgencia_escalamiento,RFE-01,RF-01 (SM4),a_validar,PI2 SM4,SI tiempo_n1 ES razonable Y reportes ES individual ENTONCES urgencia_escalamiento ES baja,baja,
+BR-SM4-ESCALAMIENTO,urgencia_escalamiento,RFE-02,RF-02 (SM4),a_validar,Entrevista PG0; caso limite PI1,SI tiempo_n1 ES limite Y reportes ES individual ENTONCES urgencia_escalamiento ES media,media,RE-02
+BR-SM4-ESCALAMIENTO,urgencia_escalamiento,RFE-03,RF-03 (SM4),a_validar,PI2 SM4,SI tiempo_n1 ES razonable Y reportes ES grupal ENTONCES urgencia_escalamiento ES media,media,
+BR-SM4-ESCALAMIENTO,urgencia_escalamiento,RFE-04,RF-04 (SM4),a_validar,Criterio del experto (dos senales moderadas),SI tiempo_n1 ES limite Y reportes ES grupal ENTONCES urgencia_escalamiento ES alta,alta,
+BR-SM4-ESCALAMIENTO,urgencia_escalamiento,RFE-05,RF-05 (SM4),a_validar,PI2 SM4,SI tiempo_n1 ES prolongado O reportes ES masivo ENTONCES urgencia_escalamiento ES alta,alta,RE-02

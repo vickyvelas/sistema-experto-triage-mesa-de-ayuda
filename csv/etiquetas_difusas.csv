@@ -1,0 +1,55 @@
+variable,etiqueta,funcion,centro,sigma,a,b,c,d,estado,justificacion
+perdida_ping,trafica,hombro_izq,2,3.8,,,,,relevada,PA5: hasta 2 % trafica
+perdida_ping,intermitente,gauss,11,3.8,,,,,relevada,"PA5: centro de la zona de duda [2, 20]"
+perdida_ping,constantes,hombro_der,20,3.8,,,,,relevada,PA5: desde 20 % perdidas constantes
+dias_encendida,reciente,hombro_izq,1,0.85,,,,,relevada,PA6: hasta 1 dia
+dias_encendida,normal,gauss,3,0.85,,,,,relevada,"PA6: centro de [1, 5]"
+dias_encendida,prolongado,hombro_der,5,0.85,,,,,relevada,PA6 y T2: desde 5 dias
+proporcion_afectados,individual,hombro_izq,0.1,0.0425,,,,,relevada,PA7: 1 de 10
+proporcion_afectados,parcial,gauss,0.2,0.0425,,,,,relevada,"PA7: 2 de 10, duda"
+proporcion_afectados,oficina,hombro_der,0.3,0.0425,,,,,relevada,PA7: 3 o mas de 10
+plausibilidad,baja,gauss,0,0.21,,,,,relevada,"cruce con media en 0,25"
+plausibilidad,media,gauss,0.5,0.21,,,,,relevada,zona de seguir verificando
+plausibilidad,alta,gauss,1,0.21,,,,,relevada,"cruce con media en 0,75"
+usuarios_afectados,pocos,hombro_izq,1,2.5,,,,,a_validar,CU1: un usuario
+usuarios_afectados,varios,gauss,10,4.5,,,,,a_validar,grupo de trabajo chico
+usuarios_afectados,muchos,hombro_der,35,12,,,,,a_validar,sector completo o sede chica
+criticidad_servicio,baja,hombro_izq,3,1.5,,,,,a_validar,programas de un solo puesto
+criticidad_servicio,media,gauss,5.5,1.5,,,,,a_validar,"digitalizacion, correo, VPN"
+criticidad_servicio,alta,hombro_der,8,1.5,,,,,relevada,criticos de E-P7
+impacto,BAJO,hombro_izq,10,12,,,,,a_validar,rango bajo del PG1
+impacto,MEDIO,gauss,45,10,,,,,a_validar,valor medio del PG1
+impacto,ALTO,gauss,70,8,,,,,a_validar,valor alto del PG1 (CU3)
+impacto,CRITICO,hombro_der,90,8,,,,,a_validar,extremo alto
+interrupcion,PARCIAL,trapecio,,,0,0,0.4,0.7,a_validar,lentitud
+interrupcion,TOTAL,trapecio,,,0.4,0.7,1,1,a_validar,no anda
+alternativa,BAJA,trapecio,,,0,0,0.2,0.4,a_validar,sin alternativa
+alternativa,MEDIA,trapecio,,,0.3,0.5,0.5,0.7,a_validar,con demora
+alternativa,ALTA,trapecio,,,0.6,0.8,1,1,a_validar,respaldo configurado
+momento_operativo,NORMAL,trapecio,,,0,0,2,4,a_validar,dia comun
+momento_operativo,SENSIBLE,trapecio,,,3,5,5,7,a_validar,dias previos
+momento_operativo,CRITICO,trapecio,,,6,8,10,10,a_validar,evento del calendario
+dependencia_puesto,BAJA,trapecio,,,0,0,2,4,a_validar,puesto general
+dependencia_puesto,MEDIA,trapecio,,,3,5,5,7,a_validar,ventanilla
+dependencia_puesto,ALTA,trapecio,,,6,8,10,10,relevada,puesto clave (E-P9)
+urgencia,BAJA,trapecio,,,0,0,20,40,a_validar,
+urgencia,MEDIA,trapecio,,,30,50,50,70,a_validar,
+urgencia,ALTA,trapecio,,,60,80,100,100,a_validar,
+vencimiento_min,INMINENTE,gauss,0,60,,,,,a_validar,pleno cuando ya vence
+vencimiento_min,PROXIMO,gauss,180,60,,,,,a_validar,vence en la tarde
+vencimiento_min,LEJANO,gauss,480,110,,,,,a_validar,fin de la jornada
+demora_alt_min,INMEDIATA,gauss,0,10,,,,,a_validar,otra PC al lado
+demora_alt_min,CON_DEMORA,gauss,45,25,,,,,relevada,D5: media hora a una hora
+demora_alt_min,SIN_ALTERNATIVA,gauss,240,70,,,,,a_validar,sin trabajar hasta la reparacion
+ajuste_prioridad,MANTENER,gauss,0,18,,,,,a_validar,
+ajuste_prioridad,CONSIDERAR,gauss,50,15,,,,,a_validar,
+ajuste_prioridad,SUBIR,gauss,100,18,,,,,a_validar,
+tiempo_n1,razonable,hombro_izq,30,4.25,,,,,a_validar,pleno hasta 30 min
+tiempo_n1,limite,gauss,35,4.25,,,,,a_validar,centro de la franja 30 a 40
+tiempo_n1,prolongado,hombro_der,40,4.25,,,,,a_validar,pleno desde 40 min
+reportes_similares,individual,hombro_izq,1,0.85,,,,,a_validar,un reporte
+reportes_similares,grupal,gauss,3,0.85,,,,,a_validar,dos a cuatro usuarios
+reportes_similares,masivo,hombro_der,5,0.85,,,,,a_validar,cinco usuarios (PI2)
+urgencia_escalamiento,baja,gauss,0,15,,,,,a_validar,seguir el flujo normal
+urgencia_escalamiento,media,gauss,50,12,,,,,a_validar,escalar al especialista
+urgencia_escalamiento,alta,gauss,100,15,,,,,a_validar,escalar y avisar al coordinador

@@ -1,0 +1,8 @@
+nombre,regla,variable,etiqueta,alpha,submodulo,texto
+ConfirmarHipotesis,RC-26,plausibilidad,,0.75,SM1,La hipotesis se confirma si la plausibilidad es alta Y la evidencia que la sostiene es verificada
+SeguirVerificando,RC-22,plausibilidad,,0.25,SM1,"Con plausibilidad entre 0,25 y 0,75 el SM1 propone la verificacion que separa hipotesis"
+SubirUnNivel,RP-05,ajuste_prioridad,,0.6,SM3,Con ajuste 60 o mas sube un nivel (solo con vencimiento verificado y demora conocida)
+MarcarFronteraVencimiento,RP-05,ajuste_prioridad,,0.4,SM3,Entre 40 y 60 no cambia la prioridad y se agrega la marca de frontera
+EscalarEspecialista,RE-02,urgencia_escalamiento,,0.5,SM4,Escalar al especialista probable registrando las pruebas hechas
+AvisarCoordinador,RE-02,urgencia_escalamiento,,0.75,SM4,Escalar y avisar al coordinador
+AgruparTickets,RE-05,proporcion_afectados,oficina,0.5,SM4,"Agrupar en un incidente masivo cuando la pertenencia a oficina es 0,5 o mas (PA7)"

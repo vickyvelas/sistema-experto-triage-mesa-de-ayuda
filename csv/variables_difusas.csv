@@ -1,0 +1,19 @@
+nombre,submodulo,rol,min,max,unidad,origen,fuente,calibracion
+perdida_ping,SM1,entrada,0,100,% de paquetes perdidos (ping -n 100 a la puerta de enlace),"Evidencia.valor_num (Verificacion Ping, evidencia de red)",PA1; PA5 (calibracion 12/10/2026),experto_unico
+dias_encendida,SM1,entrada,0,30,dias desde el ultimo reinicio,Evidencia.valor_num (Revision remota de la PC),PA6; T2,experto_unico
+proporcion_afectados,SM1,entrada,0,1,reportes similares de la oficina / Oficina.puestos,"Consulta de reportes similares (misma oficina, mismo sintoma, ventana de 60 min) / Oficina.puestos",PA7,experto_unico
+plausibilidad,SM1,salida,0,1,grado (0 a 1),Inferencia SM1 -> relacion EVALUA_HIPOTESIS,PI3 SM1 c.5,criterio_de_cruce
+usuarios_afectados,SM2,entrada,0,60,usuarios (mas de 60 se toma como 60),Ticket.usuarios_afectados (alcance del SM1),PI3 SM2 c; valores iniciales,propuesta_grupo
+criticidad_servicio,SM2,entrada,0,10,escala 0 a 10,Servicio.criticidad (relacion AFECTA),E-P7 (criticos 9 y 10); resto propuesta del grupo,propuesta_grupo
+impacto,SM2,salida,0,100,puntos (0 a 100),Inferencia SM2 -> Ticket.impacto,PI3 SM2; centros heredados del PG1,propuesta_grupo
+interrupcion,SM2,entrada,0,1,grado de corte del servicio,Ticket.interrupcion,PG1 h.1,propuesta_grupo
+alternativa,SM2,entrada,0,1,grado de alternativa,Alternativa.valor (relacion DISPONE_DE); desconocida -> escenarios RS-01,PG1 h.1; RS-01,propuesta_grupo
+momento_operativo,SM2,entrada,0,10,escala 0 a 10,RS-04: fecha del ticket contra el calendario operativo,PG1 h.1; E-P8,propuesta_grupo
+dependencia_puesto,SM2,entrada,0,10,escala 0 a 10,"Puesto.dependencia (padron, RS-02)",PG1 h.1; E-P9,propuesta_grupo
+urgencia,SM2,salida,0,100,puntos (0 a 100),Inferencia SM2 -> Ticket.urgencia,PG1 h.1,propuesta_grupo
+vencimiento_min,SM3,entrada,0,480,minutos que faltan para el vencimiento (mas de 480 = 480),"Vencimiento.minutos_restantes, solo si esta verificado (RP-14)",PI3 SM3 c.2; D4 pendiente,propuesta_grupo
+demora_alt_min,SM3,entrada,0,240,minutos hasta poder seguir trabajando,Alternativa.demora_min (pregunta al operador); si el usuario no sabe queda DESCONOCIDA,D5; PI3 SM3 c.2; correccion de la catedra,propuesta_grupo
+ajuste_prioridad,SM3,salida,0,100,puntos (0 a 100),Inferencia SM3 -> condicion de RP-05,PI3 SM3 c.2,propuesta_grupo
+tiempo_n1,SM4,entrada,0,60,minutos en N1 sin causa encontrada,Ticket.tiempo_en_N1 (demonio DM04 if-modified),Entrevista PG0 (entre 30 y 40 min); caso limite PI1,propuesta_grupo
+reportes_similares,SM4,entrada,0,10,reportes del mismo sintoma en la ventana (toda la organizacion),"Consulta de reportes similares (mismo sintoma, ventana de 60 min)",PI2 y PI3 SM4; PA7 como referencia,propuesta_grupo
+urgencia_escalamiento,SM4,salida,0,100,puntos (0 a 100),Inferencia SM4 -> condicion de RE-02 y del aviso al coordinador,PI3 SM4 c.2,propuesta_grupo
